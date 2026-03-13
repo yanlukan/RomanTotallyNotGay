@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roman K — Master Carpenter (Totally Not Gay)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@400;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --charcoal: #1a1714;
+      --dark-wood: #2a2320;
+      --medium-wood: #3d3229;
+      --warm-brown: #5c4a3a;
+      --amber: #d4943a;
+      --amber-light: #e8b062;
+      --amber-glow: #f5c87a;
+      --cream: #f0e6d6;
+      --steel: #8a8580;
+      --steel-light: #b0aaa4;
+      --off-white: #ede4d8;
+      --sawdust: #c4a882;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow Condensed', sans-serif;
+      background: var(--charcoal);
+      color: var(--cream);
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ═══════════════════════════════════════════
+       GRAIN OVERLAY
+    ═══════════════════════════════════════════ */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ═══════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s, backdrop-filter 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(26, 23, 20, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 148, 58, 0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--steel-light);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 400;
+      font-size: 0.85rem;
+      margin-left: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--steel-light);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--amber);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--amber-light); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ═══════════════════════════════════════════
+       HERO SECTION
+    ═══════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(26,23,20,0.97) 0%, rgba(42,35,32,0.85) 50%, rgba(26,23,20,0.95) 100%);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 120px,
+          rgba(212,148,58,0.03) 120px,
+          rgba(212,148,58,0.03) 121px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 80px,
+          rgba(212,148,58,0.02) 80px,
+          rgba(212,148,58,0.02) 81px
+        );
+    }
+
+    /* Animated sawdust particles */
+    .sawdust-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .sawdust {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--sawdust);
+      border-radius: 50%;
+      opacity: 0;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.4; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 6vw;
+      max-width: 900px;
+    }
+
+    .hero-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      opacity: 0;
+      animation: slideUp 0.8s 0.3s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 40px;
+      height: 2px;
+      background: var(--amber);
+    }
+
+    .hero-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: slideUp 0.8s 0.5s forwards;
+    }
+
+    .hero-title .highlight {
+      color: var(--amber);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 0.08em;
+      left: -0.05em;
+      right: -0.05em;
+      height: 0.12em;
+      background: var(--amber);
+      opacity: 0.2;
+      transform: skewX(-8deg);
+    }
+
+    .hero-subtitle {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--steel-light);
+      max-width: 520px;
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: slideUp 0.8s 0.7s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      opacity: 0;
+      animation: slideUp 0.8s 0.9s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 1rem 2.2rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: var(--charcoal);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212,148,58,0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1.5px solid var(--steel);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+      transform: translateY(-2px);
+    }
+
+    /* Decorative saw blade in hero */
+    .hero-decoration {
+      position: absolute;
+      right: -5vw;
+      top: 50%;
+      transform: translateY(-50%);
+      width: clamp(400px, 45vw, 700px);
+      height: clamp(400px, 45vw, 700px);
+      opacity: 0.04;
+      z-index: 1;
+      animation: rotateSlow 60s linear infinite;
+    }
+
+    @keyframes rotateSlow {
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .hero-decoration svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Diagonal cut divider */
+    .diagonal-cut {
+      height: 80px;
+      background: var(--charcoal);
+      position: relative;
+    }
+
+    .diagonal-cut::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: var(--dark-wood);
+      clip-path: polygon(0 60%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* ═══════════════════════════════════════════
+       ABOUT SECTION
+    ═══════════════════════════════════════════ */
+    .about {
+      background: var(--dark-wood);
+      padding: 7rem 6vw;
+      position: relative;
+    }
+
+    .about::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(92,74,58,0.06) 2px,
+          rgba(92,74,58,0.06) 4px
+        );
+      pointer-events: none;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: var(--amber);
+    }
+
+    .section-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 2.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-text p {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--steel-light);
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .about-text p:first-of-type::first-letter {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 3.5rem;
+      float: left;
+      line-height: 0.85;
+      margin-right: 0.5rem;
+      margin-top: 0.15rem;
+      color: var(--amber);
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      padding-top: 1rem;
+    }
+
+    .stat {
+      padding: 1.8rem;
+      background: rgba(26,23,20,0.6);
+      border-left: 3px solid var(--amber);
+      position: relative;
+    }
+
+    .stat::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, var(--amber), transparent);
+    }
+
+    .stat-number {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 2.8rem;
+      color: var(--amber);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+
+    /* ═══════════════════════════════════════════
+       TOOLS SECTION
+    ═══════════════════════════════════════════ */
+    .tools {
+      background: var(--charcoal);
+      padding: 7rem 6vw;
+      position: relative;
+    }
+
+    .tools-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .tools-header .section-label { justify-content: center; }
+    .tools-header .section-label::before { display: none; }
+    .tools-header .section-label::after {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: var(--amber);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tool-card {
+      background: var(--dark-wood);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: default;
+      border: 1px solid rgba(92,74,58,0.2);
+    }
+
+    .tool-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border-color: rgba(212,148,58,0.3);
+    }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--amber), var(--amber-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .tool-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .tool-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 1.5rem;
+      color: var(--amber);
+      opacity: 0.85;
+    }
+
+    .tool-card h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tool-card p {
+      font-size: 0.95rem;
+      color: var(--steel);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .tool-size {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.3rem 0.8rem;
+      background: rgba(212,148,58,0.1);
+      border: 1px solid rgba(212,148,58,0.2);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+    }
+
+    /* ═══════════════════════════════════════════
+       SAND-TO-REVEAL MINIGAME
+    ═══════════════════════════════════════════ */
+    .sand-reveal {
+      background: var(--dark-wood);
+      padding: 7rem 6vw;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sand-reveal::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 40px,
+          rgba(92,74,58,0.04) 40px,
+          rgba(92,74,58,0.04) 41px
+        );
+      pointer-events: none;
+    }
+
+    .sand-reveal .tools-header {
+      position: relative;
+      z-index: 1;
+    }
+
+    .sand-reveal-subtitle {
+      text-align: center;
+      color: var(--steel);
+      font-size: 1rem;
+      margin-top: -2.5rem;
+      margin-bottom: 3rem;
+      letter-spacing: 0.1em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sand-reveal-subtitle span {
+      color: var(--amber-light);
+      font-weight: 700;
+    }
+
+    .sand-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sand-card {
+      position: relative;
+      aspect-ratio: 1;
+      border: 2px solid rgba(92,74,58,0.3);
+      overflow: hidden;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='10' rx='2' fill='%23d4943a' stroke='%231a1714' stroke-width='1.5'/%3E%3Crect x='6' y='4' width='4' height='2' rx='0.5' fill='%231a1714' opacity='0.4'/%3E%3Crect x='12' y='4' width='4' height='2' rx='0.5' fill='%231a1714' opacity='0.4'/%3E%3Crect x='18' y='4' width='4' height='2' rx='0.5' fill='%231a1714' opacity='0.4'/%3E%3Crect x='24' y='4' width='2' height='2' rx='0.5' fill='%231a1714' opacity='0.4'/%3E%3Crect x='8' y='7' width='3' height='2' rx='0.5' fill='%231a1714' opacity='0.3'/%3E%3Crect x='14' y='7' width='3' height='2' rx='0.5' fill='%231a1714' opacity='0.3'/%3E%3Crect x='20' y='7' width='5' height='2' rx='0.5' fill='%231a1714' opacity='0.3'/%3E%3C/svg%3E") 16 6, crosshair;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .sand-card:hover {
+      border-color: rgba(212,148,58,0.5);
+      box-shadow: 0 0 30px rgba(212,148,58,0.1);
+    }
+
+    .sand-card-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--charcoal);
+    }
+
+    .sand-card-bg svg {
+      width: 70%;
+      height: 70%;
+      color: var(--amber);
+      filter: drop-shadow(0 0 20px rgba(212,148,58,0.3));
+    }
+
+    .sand-card-bg .tool-label {
+      position: absolute;
+      bottom: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      text-align: center;
+      white-space: nowrap;
+      letter-spacing: 0.05em;
+    }
+
+    .sand-card-bg .tool-sublabel {
+      position: absolute;
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--amber);
+      white-space: nowrap;
+    }
+
+    .sand-card canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .sand-progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--amber), var(--amber-glow));
+      z-index: 3;
+      transition: width 0.2s;
+      width: 0%;
+    }
+
+    .sand-card-revealed .sand-progress-bar {
+      background: #6b8f5e;
+      width: 100% !important;
+    }
+
+    .sand-card-check {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: #6b8f5e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      opacity: 0;
+      transform: scale(0);
+      transition: opacity 0.4s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sand-card-revealed .sand-card-check {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .sand-card-check svg {
+      width: 18px;
+      height: 18px;
+      color: white;
+    }
+
+    .sand-scoreboard {
+      text-align: center;
+      margin-top: 2.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sand-score-text {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.2rem;
+      color: var(--cream);
+    }
+
+    .sand-score-text span {
+      color: var(--amber);
+    }
+
+    .sand-reset-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 0.6rem 1.5rem;
+      background: transparent;
+      border: 1px solid var(--steel);
+      color: var(--steel-light);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sand-reset-btn.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sand-reset-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .sand-all-done {
+      text-align: center;
+      margin-top: 1rem;
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--amber-light);
+      font-size: 1.1rem;
+      opacity: 0;
+      transition: opacity 0.6s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sand-all-done.show {
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .sand-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .sand-grid { grid-template-columns: 1fr; max-width: 340px; }
+    }
+
+    /* ═══════════════════════════════════════════
+       PROJECTS GALLERY
+    ═══════════════════════════════════════════ */
+    .projects {
+      background: var(--dark-wood);
+      padding: 7rem 6vw;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      border: 1px solid rgba(92,74,58,0.15);
+    }
+
+    .project-card.tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    .project-card.wide {
+      grid-column: span 2;
+    }
+
+    .project-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.6s;
+    }
+
+    .project-card:hover .project-bg {
+      transform: scale(1.08);
+    }
+
+    .project-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,23,20,0.95) 0%, rgba(26,23,20,0.1) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-type {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-name {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.4rem;
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--steel-light);
+      margin-top: 0.4rem;
+      font-weight: 400;
+    }
+
+    /* Project BG colors (simulating wood project images) */
+    .project-bg-1 {
+      background:
+        linear-gradient(135deg, #3a2e22 0%, #5c4a3a 40%, #4a3c2e 100%);
+      background-size: cover;
+    }
+    .project-bg-1::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(87deg, transparent, transparent 8px, rgba(255,255,255,0.02) 8px, rgba(255,255,255,0.02) 10px);
+    }
+
+    .project-bg-2 {
+      background:
+        linear-gradient(160deg, #4a3c2e 0%, #6b5442 30%, #3d3229 100%);
+    }
+    .project-bg-2::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(92deg, transparent, transparent 12px, rgba(255,255,255,0.015) 12px, rgba(255,255,255,0.015) 14px);
+    }
+
+    .project-bg-3 {
+      background:
+        linear-gradient(145deg, #2e2520 0%, #5c4a3a 50%, #3a2e22 100%);
+    }
+    .project-bg-3::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(85deg, transparent, transparent 6px, rgba(212,148,58,0.03) 6px, rgba(212,148,58,0.03) 8px);
+    }
+
+    .project-bg-4 {
+      background:
+        linear-gradient(120deg, #5c4a3a 0%, #7a6350 40%, #4a3c2e 100%);
+    }
+
+    .project-bg-5 {
+      background:
+        linear-gradient(170deg, #3d3229 0%, #4a3c2e 40%, #2e2520 100%);
+    }
+    .project-bg-5::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(88deg, transparent, transparent 15px, rgba(255,255,255,0.02) 15px, rgba(255,255,255,0.02) 17px);
+    }
+
+    /* ═══════════════════════════════════════════
+       TESTIMONIALS
+    ═══════════════════════════════════════════ */
+    .testimonials {
+      background: var(--charcoal);
+      padding: 7rem 6vw;
+      position: relative;
+    }
+
+    .testimonials::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 6vw;
+      right: 6vw;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--warm-brown), transparent);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .testimonial {
+      padding: 2.5rem;
+      background: var(--dark-wood);
+      border: 1px solid rgba(92,74,58,0.2);
+      position: relative;
+    }
+
+    .testimonial::before {
+      content: '\201C';
+      font-family: 'Lora', serif;
+      font-size: 5rem;
+      position: absolute;
+      top: 0.8rem;
+      left: 1.5rem;
+      color: var(--amber);
+      opacity: 0.15;
+      line-height: 1;
+    }
+
+    .testimonial blockquote {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--steel-light);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      background: var(--amber);
+    }
+
+    .author-info strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+    }
+
+    .author-info span {
+      font-size: 0.75rem;
+      color: var(--steel);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ═══════════════════════════════════════════
+       CONTACT
+    ═══════════════════════════════════════════ */
+    .contact {
+      background: var(--dark-wood);
+      padding: 7rem 6vw;
+      position: relative;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      max-width: 1000px;
+    }
+
+    .contact-info h3 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.6rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-info p {
+      color: var(--steel-light);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      color: var(--steel-light);
+      font-size: 1rem;
+    }
+
+    .contact-detail svg {
+      width: 20px;
+      height: 20px;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .contact-detail a {
+      color: var(--steel-light);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-detail a:hover {
+      color: var(--amber);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      background: rgba(26,23,20,0.6);
+      border: 1px solid rgba(92,74,58,0.3);
+      color: var(--cream);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      outline: none;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: var(--steel);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(212,148,58,0.1);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .contact-form .btn-primary {
+      align-self: flex-start;
+    }
+
+    /* ═══════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════ */
+    footer {
+      background: var(--charcoal);
+      padding: 3rem 6vw;
+      border-top: 1px solid rgba(92,74,58,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      color: var(--steel);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    footer .footer-tagline {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: var(--warm-brown);
+      font-size: 0.9rem;
+    }
+
+    /* ═══════════════════════════════════════════
+       TOTALLY STRAIGHT TICKER
+    ═══════════════════════════════════════════ */
+    .straight-ticker {
+      background: var(--charcoal);
+      border-top: 1px solid rgba(92,74,58,0.2);
+      border-bottom: 1px solid rgba(92,74,58,0.2);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0.8rem 0;
+    }
+
+    .straight-ticker-inner {
+      display: inline-block;
+      animation: ticker 30s linear infinite;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--steel);
+    }
+
+    .straight-ticker-inner span {
+      color: var(--amber);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Hidden rainbow gradient on the hero title that
+       appears briefly on hover - totally accidental */
+    .hero-title .highlight:hover {
+      background: linear-gradient(90deg, #e74c3c, #e67e22, #f1c40f, #2ecc71, #3498db, #9b59b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      transition: all 0.3s;
+    }
+
+    .hero-title .highlight:hover::after {
+      background: linear-gradient(90deg, #e74c3c, #e67e22, #f1c40f, #2ecc71, #3498db, #9b59b6);
+      opacity: 0.15;
+    }
+
+    /* ═══════════════════════════════════════════
+       SCROLL ANIMATIONS
+    ═══════════════════════════════════════════ */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s, transform 0.7s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ═══════════════════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════════════════ */
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .project-card.tall { grid-row: span 1; aspect-ratio: 4/3; }
+      .project-card.wide { grid-column: span 1; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-cta { flex-direction: column; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">ROMAN K<span>Master Carpenter (Straight)</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#testimonials">Words</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="sawdust-container" id="sawdust"></div>
+
+    <!-- Decorative saw blade -->
+    <div class="hero-decoration">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="180" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+        <circle cx="200" cy="200" r="40" stroke="currentColor" stroke-width="2" opacity="0.8"/>
+        <circle cx="200" cy="200" r="15" fill="currentColor" opacity="0.3"/>
+        <!-- Saw teeth -->
+        <g stroke="currentColor" stroke-width="1.5" opacity="0.4">
+          <path d="M200 18 L205 35 L195 35Z"/>
+          <path d="M270 30 L268 48 L258 42Z"/>
+          <path d="M330 70 L322 85 L314 75Z"/>
+          <path d="M368 130 L354 138 L350 128Z"/>
+          <path d="M382 200 L365 205 L365 195Z"/>
+          <path d="M368 270 L354 262 L350 272Z"/>
+          <path d="M330 330 L322 315 L314 325Z"/>
+          <path d="M270 370 L268 352 L258 358Z"/>
+          <path d="M200 382 L205 365 L195 365Z"/>
+          <path d="M130 370 L132 352 L142 358Z"/>
+          <path d="M70 330 L78 315 L86 325Z"/>
+          <path d="M32 270 L46 262 L50 272Z"/>
+          <path d="M18 200 L35 205 L35 195Z"/>
+          <path d="M32 130 L46 138 L50 128Z"/>
+          <path d="M70 70 L78 85 L86 75Z"/>
+          <path d="M130 30 L132 48 L142 42Z"/>
+        </g>
+        <!-- Inner ring details -->
+        <circle cx="200" cy="200" r="100" stroke="currentColor" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.3"/>
+        <circle cx="200" cy="200" r="140" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 8" opacity="0.2"/>
+      </svg>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag">Craftsmanship Since 2008 &bull; Definitely Heterosexual</div>
+      <h1 class="hero-title">
+        BUILT WITH<br>
+        <span class="highlight">BIG TOOLS</span><br>
+        & BARE HANDS
+      </h1>
+      <p class="hero-subtitle">
+        Heavy-duty woodworking and large-scale carpentry.
+        No job too massive. Industrial machinery, raw timber,
+        and decades of hard-earned skill. Loves nothing more than
+        spending all day with sweaty men hauling lumber.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          View My Work
+        </a>
+        <a href="#contact" class="btn btn-outline">Get a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="diagonal-cut"></div>
+
+  <!-- TOTALLY STRAIGHT TICKER -->
+  <div class="straight-ticker">
+    <div class="straight-ticker-inner">
+      <span>&bull;</span> TOTALLY NOT GAY <span>&bull;</span> LOVES WOMEN <span>&bull;</span> VERY HETEROSEXUAL <span>&bull;</span> HAS A GIRLFRIEND (IN CANADA) <span>&bull;</span> WATCHES FOOTBALL <span>&bull;</span> DRINKS BEER (CRAFT IPAs WITH FLORAL NOTES) <span>&bull;</span> DEFINITELY STRAIGHT <span>&bull;</span> JUST APPRECIATES MALE PHYSIQUES ARTISTICALLY <span>&bull;</span> NOT GAY <span>&bull;</span> OWNS ZERO MADONNA ALBUMS (THEY'RE DIGITAL) <span>&bull;</span> BENCH PRESSES FOR THE LADIES <span>&bull;</span> HIS ROOMMATE CHAD IS JUST A FRIEND <span>&bull;</span> TOTALLY NOT GAY <span>&bull;</span> LOVES WOMEN <span>&bull;</span> VERY HETEROSEXUAL <span>&bull;</span> HAS A GIRLFRIEND (IN CANADA) <span>&bull;</span> WATCHES FOOTBALL <span>&bull;</span> DRINKS BEER (CRAFT IPAs WITH FLORAL NOTES) <span>&bull;</span> DEFINITELY STRAIGHT <span>&bull;</span> JUST APPRECIATES MALE PHYSIQUES ARTISTICALLY <span>&bull;</span> NOT GAY <span>&bull;</span> OWNS ZERO MADONNA ALBUMS (THEY'RE DIGITAL) <span>&bull;</span> BENCH PRESSES FOR THE LADIES <span>&bull;</span> HIS ROOMMATE CHAD IS JUST A FRIEND <span>&bull;</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label reveal">The Craftsman (Who Likes Women)</div>
+        <h2 class="section-title reveal reveal-delay-1">
+          18 Years of Turning<br>Raw Timber Into Art
+        </h2>
+        <p class="reveal reveal-delay-2">
+          Roman K has been wielding heavy-duty power tools and shaping massive timbers since before most people could tell a tenon from a mortise. Starting as an apprentice in a commercial millwork shop, he cut his teeth on industrial table saws, 20-inch planers, and CNC routers the size of a car. He has absolutely zero interest in the well-toned physiques of his fellow tradesmen. None whatsoever.
+        </p>
+        <p class="reveal reveal-delay-3">
+          Today, Roman specializes in large-scale custom carpentry — timber-frame structures, monumental built-ins, commercial installations, and bespoke furniture built from slabs that take two men to lift. His workshop is impeccably decorated with tasteful color-coordinated tool walls, scented candles for "ambiance," and a curated Spotify playlist that definitely doesn't include Cher, Lady Gaga, or any Broadway soundtracks.
+        </p>
+        <p class="reveal reveal-delay-3">
+          Every cut is deliberate. Every joint is tight. His joinery is so tight it's almost... intimate. Every project is built to last generations. Roman also wants you to know he is totally, 100%, completely straight. He just really appreciates beautiful wood grain and has strong opinions about throw pillows.
+        </p>
+      </div>
+      <div class="about-stats">
+        <div class="stat reveal reveal-delay-1">
+          <div class="stat-number">18+</div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat reveal reveal-delay-2">
+          <div class="stat-number">340+</div>
+          <div class="stat-label">Projects Completed</div>
+        </div>
+        <div class="stat reveal reveal-delay-3">
+          <div class="stat-number">12K</div>
+          <div class="stat-label">Board Feet / Year</div>
+        </div>
+        <div class="stat reveal reveal-delay-4">
+          <div class="stat-number">0</div>
+          <div class="stat-label">Times Been Gay</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="tools" id="tools">
+    <div class="tools-header">
+      <div class="section-label reveal">Arsenal</div>
+      <h2 class="section-title reveal reveal-delay-1">Big Tools for Big Jobs</h2>
+    </div>
+    <div class="tools-grid">
+      <!-- Table Saw -->
+      <div class="tool-card reveal reveal-delay-1">
+        <svg class="tool-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="32" cy="28" r="16"/>
+          <circle cx="32" cy="28" r="3"/>
+          <line x1="32" y1="12" x2="32" y2="8"/>
+          <line x1="32" y1="44" x2="32" y2="48"/>
+          <line x1="16" y1="28" x2="12" y2="28"/>
+          <line x1="48" y1="28" x2="52" y2="28"/>
+          <rect x="8" y="48" width="48" height="12" rx="1"/>
+          <line x1="8" y1="54" x2="56" y2="54"/>
+        </svg>
+        <h3>Table Saw</h3>
+        <p>12-inch SawStop industrial cabinet saw. 5HP motor, 52-inch rip capacity. The only thing Roman likes sliding across a flat surface is lumber.</p>
+        <span class="tool-size">5 HP / 12" Blade</span>
+      </div>
+
+      <!-- Planer -->
+      <div class="tool-card reveal reveal-delay-2">
+        <svg class="tool-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="16" width="52" height="32" rx="2"/>
+          <rect x="10" y="20" width="44" height="8" rx="1"/>
+          <line x1="6" y1="36" x2="58" y2="36"/>
+          <circle cx="20" cy="24" r="3"/>
+          <circle cx="32" cy="24" r="3"/>
+          <circle cx="44" cy="24" r="3"/>
+          <rect x="14" y="48" width="8" height="8" rx="1"/>
+          <rect x="42" y="48" width="8" height="8" rx="1"/>
+        </svg>
+        <h3>Thickness Planer</h3>
+        <p>20-inch Powermatic helical-head planer. Surfaces rough lumber like butter. Roman says he loves how smooth and silky the wood gets. He could stroke it all day.</p>
+        <span class="tool-size">20" Capacity / 5 HP</span>
+      </div>
+
+      <!-- Wood Lathe -->
+      <div class="tool-card reveal reveal-delay-3">
+        <svg class="tool-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="24" width="56" height="4" rx="1"/>
+          <rect x="4" y="36" width="56" height="12" rx="1"/>
+          <circle cx="12" cy="20" r="6"/>
+          <circle cx="12" cy="20" r="2"/>
+          <circle cx="52" cy="20" r="4"/>
+          <ellipse cx="32" cy="20" rx="12" ry="6"/>
+          <line x1="12" y1="14" x2="12" y2="10"/>
+        </svg>
+        <h3>Wood Lathe</h3>
+        <p>Full-size Powermatic 4224B. 24-inch swing, 42-inch between centers. Roman loves watching long, thick shafts spin for hours. Purely professional interest.</p>
+        <span class="tool-size">3 HP / 42" Centers</span>
+      </div>
+
+      <!-- CNC Router -->
+      <div class="tool-card reveal reveal-delay-1">
+        <svg class="tool-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="6" y="32" width="52" height="24" rx="1"/>
+          <rect x="10" y="8" width="20" height="12" rx="1"/>
+          <line x1="20" y1="20" x2="20" y2="32"/>
+          <line x1="18" y1="32" x2="22" y2="32"/>
+          <circle cx="20" cy="38" r="2"/>
+          <path d="M16 42 L24 42 L28 56 L12 56 Z"/>
+          <rect x="40" y="12" width="14" height="8" rx="1"/>
+          <circle cx="47" cy="16" r="2"/>
+        </svg>
+        <h3>CNC Router</h3>
+        <p>5x10 foot Avid CNC with automatic tool changer. Roman programmed it to cut "TOTALLY NOT GAY" into a welcome sign for his workshop. Visitors say the font choice was... fabulous.</p>
+        <span class="tool-size">5' x 10' Bed / ATC</span>
+      </div>
+
+      <!-- Bandsaw -->
+      <div class="tool-card reveal reveal-delay-2">
+        <svg class="tool-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="32" cy="16" r="10"/>
+          <circle cx="32" cy="48" r="10"/>
+          <line x1="32" y1="6" x2="32" y2="4"/>
+          <line x1="32" y1="58" x2="32" y2="60"/>
+          <line x1="32" y1="26" x2="32" y2="38" stroke-width="3"/>
+          <rect x="22" y="30" width="20" height="4" rx="1"/>
+        </svg>
+        <h3>Bandsaw</h3>
+        <p>14-inch Laguna resaw king. Roman says he chose this model because it "really knows how to handle curves." Make of that what you will.</p>
+        <span class="tool-size">14" / 12" Resaw</span>
+      </div>
+
+      <!-- Chainsaw Mill -->
+      <div class="tool-card reveal reveal-delay-3">
+        <svg class="tool-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="8" y="20" width="24" height="16" rx="3"/>
+          <rect x="32" y="26" width="24" height="6" rx="1"/>
+          <ellipse cx="56" cy="29" rx="3" ry="8"/>
+          <circle cx="16" cy="28" r="3"/>
+          <line x1="8" y1="36" x2="12" y2="44"/>
+          <line x1="20" y1="36" x2="20" y2="44"/>
+          <path d="M32 26 Q44 20 56 21"/>
+          <path d="M32 32 Q44 38 56 37"/>
+        </svg>
+        <h3>Chainsaw Mill</h3>
+        <p>Granberg Alaskan MK-IV with a 36-inch Stihl. Roman takes his shirt off when operating this one. Says it's "for safety." We don't question it.</p>
+        <span class="tool-size">36" Bar / On-Site</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAND-TO-REVEAL MINIGAME -->
+  <section class="sand-reveal" id="sand-reveal">
+    <div class="tools-header">
+      <div class="section-label reveal">Minigame</div>
+      <h2 class="section-title reveal reveal-delay-1">Sand to Reveal</h2>
+    </div>
+    <p class="sand-reveal-subtitle reveal reveal-delay-2">Move your cursor to <span>sand away</span> the sawdust and uncover Roman's big tools</p>
+
+    <div class="sand-grid">
+      <!-- Card 1: Circular Saw -->
+      <div class="sand-card" data-tool="0">
+        <div class="sand-card-bg">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5">
+            <!-- Circular saw blade -->
+            <circle cx="100" cy="85" r="55" stroke-width="3"/>
+            <circle cx="100" cy="85" r="12" stroke-width="2"/>
+            <circle cx="100" cy="85" r="4" fill="currentColor"/>
+            <!-- Teeth around blade -->
+            <path d="M100 28 L104 38 L96 38Z" fill="currentColor" opacity="0.6"/>
+            <path d="M140 45 L134 52 L130 44Z" fill="currentColor" opacity="0.6"/>
+            <path d="M155 85 L145 89 L145 81Z" fill="currentColor" opacity="0.6"/>
+            <path d="M140 125 L134 118 L130 126Z" fill="currentColor" opacity="0.6"/>
+            <path d="M100 142 L96 132 L104 132Z" fill="currentColor" opacity="0.6"/>
+            <path d="M60 125 L66 118 L70 126Z" fill="currentColor" opacity="0.6"/>
+            <path d="M45 85 L55 81 L55 89Z" fill="currentColor" opacity="0.6"/>
+            <path d="M60 45 L66 52 L70 44Z" fill="currentColor" opacity="0.6"/>
+            <!-- Handle -->
+            <rect x="80" y="135" width="40" height="22" rx="4" stroke-width="2.5"/>
+            <rect x="88" y="152" width="24" height="18" rx="3" stroke-width="2"/>
+            <line x1="92" y1="142" x2="108" y2="142" stroke-width="1.5" opacity="0.5"/>
+            <!-- Trigger -->
+            <path d="M98 157 L98 165 Q98 168 100 168 Q102 168 102 165 L102 157" stroke-width="1.5"/>
+          </svg>
+          <div class="tool-label">Circular Saw</div>
+          <div class="tool-sublabel">7200 RPM Beast</div>
+        </div>
+        <canvas></canvas>
+        <div class="sand-progress-bar"></div>
+        <div class="sand-card-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+
+      <!-- Card 2: Sledgehammer -->
+      <div class="sand-card" data-tool="1">
+        <div class="sand-card-bg">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5">
+            <!-- Hammer head -->
+            <rect x="55" y="25" width="90" height="40" rx="5" stroke-width="3"/>
+            <rect x="58" y="28" width="84" height="34" rx="3" stroke-width="1" opacity="0.3"/>
+            <line x1="75" y1="25" x2="75" y2="65" stroke-width="1.5" opacity="0.4"/>
+            <line x1="125" y1="25" x2="125" y2="65" stroke-width="1.5" opacity="0.4"/>
+            <!-- Face details -->
+            <rect x="55" y="30" width="8" height="25" rx="1" fill="currentColor" opacity="0.15"/>
+            <rect x="137" y="30" width="8" height="25" rx="1" fill="currentColor" opacity="0.15"/>
+            <!-- Handle -->
+            <rect x="93" y="65" width="14" height="110" rx="3" stroke-width="2.5"/>
+            <line x1="96" y1="80" x2="96" y2="170" stroke-width="0.8" opacity="0.3"/>
+            <line x1="104" y1="80" x2="104" y2="170" stroke-width="0.8" opacity="0.3"/>
+            <!-- Grip lines -->
+            <line x1="93" y1="145" x2="107" y2="145" stroke-width="1" opacity="0.4"/>
+            <line x1="93" y1="150" x2="107" y2="150" stroke-width="1" opacity="0.4"/>
+            <line x1="93" y1="155" x2="107" y2="155" stroke-width="1" opacity="0.4"/>
+            <line x1="93" y1="160" x2="107" y2="160" stroke-width="1" opacity="0.4"/>
+            <line x1="93" y1="165" x2="107" y2="165" stroke-width="1" opacity="0.4"/>
+          </svg>
+          <div class="tool-label">Sledgehammer</div>
+          <div class="tool-sublabel">20 LB Head</div>
+        </div>
+        <canvas></canvas>
+        <div class="sand-progress-bar"></div>
+        <div class="sand-card-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+
+      <!-- Card 3: Chainsaw -->
+      <div class="sand-card" data-tool="2">
+        <div class="sand-card-bg">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5">
+            <!-- Engine body -->
+            <rect x="20" y="60" width="80" height="55" rx="8" stroke-width="3"/>
+            <rect x="25" y="65" width="30" height="20" rx="3" stroke-width="1.5" opacity="0.5"/>
+            <!-- Pull cord -->
+            <circle cx="85" cy="75" r="8" stroke-width="2"/>
+            <circle cx="85" cy="75" r="3" fill="currentColor" opacity="0.4"/>
+            <!-- Guide bar -->
+            <rect x="100" y="80" width="80" height="12" rx="2" stroke-width="2.5"/>
+            <!-- Bar tip -->
+            <ellipse cx="180" cy="86" rx="6" ry="14" stroke-width="2.5"/>
+            <!-- Chain dots on bar -->
+            <circle cx="110" cy="80" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="120" cy="80" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="130" cy="80" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="140" cy="80" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="150" cy="80" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="160" cy="80" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="170" cy="80" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="110" cy="92" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="120" cy="92" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="130" cy="92" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="140" cy="92" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="150" cy="92" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="160" cy="92" r="1.5" fill="currentColor" opacity="0.5"/>
+            <circle cx="170" cy="92" r="1.5" fill="currentColor" opacity="0.5"/>
+            <!-- Handle top -->
+            <path d="M30 60 Q30 40 50 40 L70 40 Q80 40 80 50 L80 60" stroke-width="2.5" fill="none"/>
+            <!-- Handle bottom -->
+            <path d="M25 115 L25 140 Q25 148 33 148 L55 148 Q63 148 63 140 L63 115" stroke-width="2.5" fill="none"/>
+            <!-- Trigger -->
+            <line x1="40" y1="125" x2="48" y2="135" stroke-width="2"/>
+          </svg>
+          <div class="tool-label">Chainsaw</div>
+          <div class="tool-sublabel">36" Stihl Bar</div>
+        </div>
+        <canvas></canvas>
+        <div class="sand-progress-bar"></div>
+        <div class="sand-card-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+
+      <!-- Card 4: Angle Grinder -->
+      <div class="sand-card" data-tool="3">
+        <div class="sand-card-bg">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5">
+            <!-- Disc -->
+            <circle cx="65" cy="75" r="45" stroke-width="3"/>
+            <circle cx="65" cy="75" r="38" stroke-width="1" opacity="0.2" stroke-dasharray="3 5"/>
+            <circle cx="65" cy="75" r="10" stroke-width="2"/>
+            <circle cx="65" cy="75" r="4" fill="currentColor" opacity="0.5"/>
+            <!-- Guard -->
+            <path d="M65 30 Q20 30 20 75 Q20 90 30 100" stroke-width="3" fill="none"/>
+            <!-- Body -->
+            <rect x="95" y="62" width="70" height="26" rx="6" stroke-width="2.5"/>
+            <line x1="120" y1="62" x2="120" y2="88" stroke-width="1" opacity="0.3"/>
+            <line x1="140" y1="62" x2="140" y2="88" stroke-width="1" opacity="0.3"/>
+            <!-- Grip area -->
+            <rect x="155" y="58" width="28" height="34" rx="5" stroke-width="2"/>
+            <line x1="160" y1="65" x2="178" y2="65" stroke-width="1" opacity="0.3"/>
+            <line x1="160" y1="70" x2="178" y2="70" stroke-width="1" opacity="0.3"/>
+            <line x1="160" y1="75" x2="178" y2="75" stroke-width="1" opacity="0.3"/>
+            <line x1="160" y1="80" x2="178" y2="80" stroke-width="1" opacity="0.3"/>
+            <line x1="160" y1="85" x2="178" y2="85" stroke-width="1" opacity="0.3"/>
+            <!-- Side handle -->
+            <rect x="88" y="48" width="14" height="8" rx="3" stroke-width="2"/>
+            <rect x="92" y="30" width="6" height="22" rx="3" stroke-width="2"/>
+            <!-- Sparks -->
+            <line x1="30" y1="110" x2="22" y2="125" stroke-width="1.5" opacity="0.4"/>
+            <line x1="40" y1="115" x2="35" y2="132" stroke-width="1.5" opacity="0.3"/>
+            <line x1="50" y1="118" x2="48" y2="138" stroke-width="1.5" opacity="0.3"/>
+            <line x1="25" y1="105" x2="15" y2="115" stroke-width="1.5" opacity="0.2"/>
+            <circle cx="22" cy="127" r="1.5" fill="currentColor" opacity="0.4"/>
+            <circle cx="35" cy="134" r="1.5" fill="currentColor" opacity="0.3"/>
+            <circle cx="48" cy="140" r="1.5" fill="currentColor" opacity="0.3"/>
+          </svg>
+          <div class="tool-label">Angle Grinder</div>
+          <div class="tool-sublabel">9" Heavy Duty</div>
+        </div>
+        <canvas></canvas>
+        <div class="sand-progress-bar"></div>
+        <div class="sand-card-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+
+      <!-- Card 5: Power Drill -->
+      <div class="sand-card" data-tool="4">
+        <div class="sand-card-bg">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5">
+            <!-- Drill bit -->
+            <line x1="100" y1="15" x2="100" y2="55" stroke-width="4"/>
+            <line x1="97" y1="20" x2="103" y2="30" stroke-width="1" opacity="0.4"/>
+            <line x1="103" y1="28" x2="97" y2="38" stroke-width="1" opacity="0.4"/>
+            <line x1="97" y1="36" x2="103" y2="46" stroke-width="1" opacity="0.4"/>
+            <!-- Chuck -->
+            <path d="M90 55 L95 65 L105 65 L110 55 Z" stroke-width="2" fill="none"/>
+            <line x1="92" y1="58" x2="108" y2="58" stroke-width="1" opacity="0.5"/>
+            <line x1="93" y1="61" x2="107" y2="61" stroke-width="1" opacity="0.5"/>
+            <!-- Body -->
+            <rect x="82" y="65" width="36" height="50" rx="6" stroke-width="3"/>
+            <circle cx="100" cy="80" r="5" stroke-width="1.5" opacity="0.5"/>
+            <rect x="86" y="95" width="28" height="6" rx="2" stroke-width="1" opacity="0.4"/>
+            <!-- Handle -->
+            <path d="M82 105 L70 140 Q68 148 74 150 L82 150 L82 115" stroke-width="2.5" fill="none"/>
+            <path d="M118 105 L130 140 Q132 148 126 150 L118 150 L118 115" stroke-width="2.5" fill="none"/>
+            <!-- Trigger -->
+            <path d="M94 115 L94 130 Q94 134 98 134 L102 134 Q106 134 106 130 L106 115" stroke-width="2"/>
+            <!-- Battery -->
+            <rect x="84" y="150" width="32" height="25" rx="4" stroke-width="2.5"/>
+            <rect x="90" y="155" width="8" height="4" rx="1" fill="currentColor" opacity="0.3"/>
+            <rect x="100" y="155" width="8" height="4" rx="1" fill="currentColor" opacity="0.3"/>
+            <rect x="90" y="161" width="8" height="4" rx="1" fill="currentColor" opacity="0.3"/>
+          </svg>
+          <div class="tool-label">Impact Drill</div>
+          <div class="tool-sublabel">20V / 1200 ft-lbs</div>
+        </div>
+        <canvas></canvas>
+        <div class="sand-progress-bar"></div>
+        <div class="sand-card-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+
+      <!-- Card 6: Hand Plane -->
+      <div class="sand-card" data-tool="5">
+        <div class="sand-card-bg">
+          <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2.5">
+            <!-- Plane body -->
+            <path d="M25 120 L175 120 L180 130 L20 130 Z" stroke-width="3"/>
+            <!-- Sole -->
+            <rect x="20" y="130" width="160" height="6" rx="1" stroke-width="2" fill="currentColor" opacity="0.15"/>
+            <!-- Body top profile -->
+            <path d="M40 120 L40 95 Q40 85 50 82 L90 70 L90 120" stroke-width="2.5"/>
+            <path d="M90 70 L105 65 L105 120" stroke-width="2"/>
+            <!-- Blade visible -->
+            <line x1="85" y1="120" x2="95" y2="75" stroke-width="3" opacity="0.6"/>
+            <!-- Tote (rear handle) -->
+            <path d="M135 120 L138 90 Q140 78 145 78 Q150 78 150 85 L148 120" stroke-width="2.5" fill="none"/>
+            <!-- Knob (front) -->
+            <ellipse cx="55" cy="88" rx="10" ry="12" stroke-width="2.5"/>
+            <line x1="55" y1="100" x2="55" y2="120" stroke-width="3"/>
+            <!-- Lever cap -->
+            <path d="M82 95 L108 85 L108 95 L82 105 Z" stroke-width="1.5" opacity="0.4"/>
+            <!-- Chip breaker screw -->
+            <circle cx="95" cy="90" r="3" stroke-width="1.5" opacity="0.5"/>
+            <!-- Shavings coming out -->
+            <path d="M88 125 Q75 140 60 145 Q50 148 45 155" stroke-width="1.5" opacity="0.3" fill="none"/>
+            <path d="M92 128 Q82 148 70 155 Q62 158 58 168" stroke-width="1.5" opacity="0.25" fill="none"/>
+            <path d="M85 126 Q70 135 55 142" stroke-width="1.5" opacity="0.2" fill="none"/>
+          </svg>
+          <div class="tool-label">No. 7 Jointer Plane</div>
+          <div class="tool-sublabel">22" Cast Iron</div>
+        </div>
+        <canvas></canvas>
+        <div class="sand-progress-bar"></div>
+        <div class="sand-card-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+      </div>
+    </div>
+
+    <div class="sand-scoreboard">
+      <p class="sand-score-text reveal"><span id="sand-count">0</span> / 6 Tools Revealed</p>
+      <button class="sand-reset-btn" id="sand-reset" onclick="resetSandGame()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+        Sand Again
+      </button>
+      <p class="sand-all-done" id="sand-done">All big tools uncovered! Roman is thrilled. In a completely heterosexual way.</p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="section-label reveal">Portfolio</div>
+    <h2 class="section-title reveal reveal-delay-1">Selected Work</h2>
+
+    <div class="projects-grid">
+      <div class="project-card tall reveal reveal-delay-1">
+        <div class="project-bg project-bg-1"></div>
+        <div class="project-overlay">
+          <span class="project-type">Timber Frame</span>
+          <h3 class="project-name">Mountain Lodge Entry</h3>
+          <p class="project-desc">32-foot Douglas fir entryway. Roman calls it "a grand entrance for a strong, masculine man. No rainbow flags."</p>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-2">
+        <div class="project-bg project-bg-2"></div>
+        <div class="project-overlay">
+          <span class="project-type">Custom Furniture</span>
+          <h3 class="project-name">12-Foot Walnut Dining Table</h3>
+          <p class="project-desc">Bookmatched black walnut slab with hand-forged steel base. Seats 12 men comfortably. Roman hosts "guys-only dinner nights" every Thursday.</p>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-bg project-bg-3"></div>
+        <div class="project-overlay">
+          <span class="project-type">Commercial</span>
+          <h3 class="project-name">Brewery Bar Build-Out</h3>
+          <p class="project-desc">Full bar top, shelving, and tap wall. Roman spent suspiciously long choosing the accent colors. Went with mauve.</p>
+        </div>
+      </div>
+
+      <div class="project-card wide reveal reveal-delay-2">
+        <div class="project-bg project-bg-4"></div>
+        <div class="project-overlay">
+          <span class="project-type">Architectural Millwork</span>
+          <h3 class="project-name">Heritage Library Restoration</h3>
+          <p class="project-desc">Floor-to-ceiling cabinetry with rolling ladders. Roman organized all the books by color. Said it was "just more efficient."</p>
+        </div>
+      </div>
+
+      <div class="project-card reveal reveal-delay-3">
+        <div class="project-bg project-bg-5"></div>
+        <div class="project-overlay">
+          <span class="project-type">Live Edge</span>
+          <h3 class="project-name">Maple Burl Console</h3>
+          <p class="project-desc">8-foot spalted maple with rainbow-tinted epoxy river. Roman says the rainbow was "just the lighting." Sure, Roman.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="tools-header">
+      <div class="section-label reveal">Testimonials</div>
+      <h2 class="section-title reveal reveal-delay-1">What Clients Say</h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial reveal reveal-delay-1">
+        <blockquote>Roman built our entire kitchen — 14-foot island, custom pantry, and range hood surround. He also completely redesigned our bathroom tile pattern without being asked. Said the original layout was "a war crime against aesthetics." Incredible attention to detail. Also he's definitely not gay, he told me like six times.</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">MH</div>
+          <div class="author-info">
+            <strong>Mark Henderson</strong>
+            <span>Homeowner, Bozeman</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial reveal reveal-delay-2">
+        <blockquote>We hired Roman for a commercial buildout — 2,000 sqft of custom millwork. He showed up in a perfectly fitted flannel, immaculate beard, and work boots that were somehow spotless. The man has better skincare than I do. His work is flawless though. Also he kept mentioning his "roommate" Chad.</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">DP</div>
+          <div class="author-info">
+            <strong>Diana Petrova</strong>
+            <span>Architect, Elk Ridge Design</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial reveal reveal-delay-3">
+        <blockquote>Roman built our restaurant's centerpiece table and refused to leave until the lighting was "emotionally correct." He also paired each wood species to the wine list. The man knows his Pinot Noir from his Cabernet, which is totally normal for a straight lumberjack. His words, not mine.</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">JW</div>
+          <div class="author-info">
+            <strong>James Whitaker</strong>
+            <span>Owner, The Sawyer Kitchen</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label reveal">Get In Touch</div>
+        <h2 class="section-title reveal reveal-delay-1">Let's Build<br>Something Massive</h2>
+        <p class="reveal reveal-delay-2">Got a project that needs serious craftsmanship and heavy-duty tools? Whether it's a timber-frame structure, custom furniture from raw slabs, or commercial millwork — reach out. Roman is available for long weekends, intimate consultations, and absolutely platonic on-site visits. He will bring scented wood oil. It's for the furniture.</p>
+
+        <div class="contact-detail reveal reveal-delay-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <a href="tel:+1555-ROMAN-K">(555) ROMAN-K</a>
+        </div>
+        <div class="contact-detail reveal reveal-delay-3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:roman@romankwoodworks.com">roman@romankwoodworks.com</a>
+        </div>
+        <div class="contact-detail reveal reveal-delay-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>The Workshop — Montana</span>
+        </div>
+      </div>
+
+      <form class="contact-form reveal reveal-delay-2" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email Address" required>
+        </div>
+        <input type="text" placeholder="Project Type (e.g. Custom Table, Timber Frame, Millwork)">
+        <textarea placeholder="Tell me about your project — the longer and harder, the better. (He means the lumber.)" required></textarea>
+        <button type="submit" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          Send Message
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Roman K Woodworks. All rights reserved.</p>
+    <p class="footer-tagline">"Measure twice, cut once — and remember: Roman is NOT gay. He just has impeccable taste."</p>
+  </footer>
+
+  <script>
+    // ── Sawdust particles ──
+    (function createSawdust() {
+      const container = document.getElementById('sawdust');
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'sawdust';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.width = (Math.random() * 3 + 1) + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.animationDuration = (Math.random() * 8 + 6) + 's';
+        particle.style.animationDelay = (Math.random() * 10) + 's';
+        particle.style.opacity = Math.random() * 0.3 + 0.1;
+        container.appendChild(particle);
+      }
+    })();
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Nav scroll effect ──
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ── Form handler ──
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.textContent = 'Message Sent!';
+      btn.style.background = '#6b8f5e';
+      setTimeout(() => {
+        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Send Message';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+
+    // ── Sand-to-reveal minigame ──
+    const sandCards = document.querySelectorAll('.sand-card');
+    const sandCountEl = document.getElementById('sand-count');
+    const sandResetBtn = document.getElementById('sand-reset');
+    const sandDoneEl = document.getElementById('sand-done');
+    let revealedCount = 0;
+    const REVEAL_THRESHOLD = 0.45; // 45% sanded = revealed
+    const BRUSH_RADIUS = 35;
+
+    function initSandCard(card) {
+      const canvas = card.querySelector('canvas');
+      const ctx = canvas.getContext('2d');
+      const progressBar = card.querySelector('.sand-progress-bar');
+      let isRevealed = false;
+      let totalPixels = 0;
+      let lastX = null, lastY = null;
+
+      function resize() {
+        const rect = card.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        totalPixels = canvas.width * canvas.height;
+        drawCover(ctx, rect.width, rect.height);
+      }
+
+      function drawCover(ctx, w, h) {
+        // Wood/sawdust cover
+        ctx.fillStyle = '#3d3229';
+        ctx.fillRect(0, 0, w, h);
+
+        // Wood grain lines
+        for (let i = 0; i < 60; i++) {
+          ctx.beginPath();
+          ctx.strokeStyle = `rgba(92,74,58,${Math.random() * 0.4 + 0.1})`;
+          ctx.lineWidth = Math.random() * 2 + 0.5;
+          const y = Math.random() * h;
+          ctx.moveTo(0, y + Math.random() * 10);
+          for (let x = 0; x < w; x += 20) {
+            ctx.lineTo(x, y + Math.sin(x * 0.02) * (Math.random() * 8 + 2));
+          }
+          ctx.stroke();
+        }
+
+        // Sawdust speckles
+        for (let i = 0; i < 200; i++) {
+          const x = Math.random() * w;
+          const y = Math.random() * h;
+          const r = Math.random() * 2 + 0.5;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(196,168,130,${Math.random() * 0.3 + 0.05})`;
+          ctx.fill();
+        }
+
+        // "Sand me" hint text
+        ctx.fillStyle = 'rgba(212,148,58,0.25)';
+        ctx.font = "700 0.85rem 'Barlow Condensed', sans-serif";
+        ctx.letterSpacing = '0.15em';
+        ctx.textAlign = 'center';
+        ctx.fillText('SAND HERE', w / 2, h / 2 - 8);
+        ctx.font = "400 0.7rem 'Barlow Condensed', sans-serif";
+        ctx.fillStyle = 'rgba(176,170,164,0.2)';
+        ctx.fillText('move cursor to reveal', w / 2, h / 2 + 12);
+      }
+
+      function sand(x, y) {
+        if (isRevealed) return;
+        ctx.globalCompositeOperation = 'destination-out';
+
+        // Draw between last and current position for smooth sanding
+        if (lastX !== null) {
+          const dx = x - lastX;
+          const dy = y - lastY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          const steps = Math.max(1, Math.floor(dist / 4));
+          for (let i = 0; i <= steps; i++) {
+            const px = lastX + (dx * i / steps);
+            const py = lastY + (dy * i / steps);
+            ctx.beginPath();
+            ctx.arc(px, py, BRUSH_RADIUS, 0, Math.PI * 2);
+            ctx.fill();
+            // Add some rough edges for realism
+            for (let j = 0; j < 5; j++) {
+              const angle = Math.random() * Math.PI * 2;
+              const spread = BRUSH_RADIUS + Math.random() * 12;
+              ctx.beginPath();
+              ctx.arc(px + Math.cos(angle) * spread, py + Math.sin(angle) * spread, Math.random() * 6 + 2, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        } else {
+          ctx.beginPath();
+          ctx.arc(x, y, BRUSH_RADIUS, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalCompositeOperation = 'source-over';
+        lastX = x;
+        lastY = y;
+
+        // Check reveal percentage
+        checkReveal();
+      }
+
+      function checkReveal() {
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let transparent = 0;
+        for (let i = 3; i < imageData.data.length; i += 4) {
+          if (imageData.data[i] === 0) transparent++;
+        }
+        const pct = transparent / totalPixels;
+        progressBar.style.width = Math.min(pct / REVEAL_THRESHOLD * 100, 100) + '%';
+
+        if (pct >= REVEAL_THRESHOLD && !isRevealed) {
+          isRevealed = true;
+          card.classList.add('sand-card-revealed');
+          // Fade out remaining canvas
+          canvas.style.transition = 'opacity 0.6s';
+          canvas.style.opacity = '0';
+          revealedCount++;
+          sandCountEl.textContent = revealedCount;
+          if (revealedCount >= sandCards.length) {
+            sandDoneEl.classList.add('show');
+          }
+          if (revealedCount > 0) {
+            sandResetBtn.classList.add('show');
+          }
+        }
+      }
+
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        sand(e.clientX - rect.left, e.clientY - rect.top);
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        lastX = null;
+        lastY = null;
+      });
+
+      // Touch support
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        sand(touch.clientX - rect.left, touch.clientY - rect.top);
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', () => {
+        lastX = null;
+        lastY = null;
+      });
+
+      resize();
+      card._reset = function() {
+        isRevealed = false;
+        lastX = null;
+        lastY = null;
+        card.classList.remove('sand-card-revealed');
+        canvas.style.transition = 'none';
+        canvas.style.opacity = '1';
+        progressBar.style.width = '0%';
+        resize();
+      };
+    }
+
+    sandCards.forEach(card => initSandCard(card));
+
+    // Handle window resize
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(() => {
+        sandCards.forEach(card => {
+          if (!card.classList.contains('sand-card-revealed')) {
+            card._reset();
+          }
+        });
+      }, 200);
+    });
+
+    function resetSandGame() {
+      revealedCount = 0;
+      sandCountEl.textContent = '0';
+      sandResetBtn.classList.remove('show');
+      sandDoneEl.classList.remove('show');
+      sandCards.forEach(card => card._reset());
+    }
+
+    // ── Secret rainbow Konami code (up up down down left right left right b a) ──
+    const konamiCode = [38,38,40,40,37,39,37,39,66,65];
+    let konamiIndex = 0;
+    document.addEventListener('keydown', (e) => {
+      if (e.keyCode === konamiCode[konamiIndex]) {
+        konamiIndex++;
+        if (konamiIndex === konamiCode.length) {
+          konamiIndex = 0;
+          document.body.style.transition = 'all 1s';
+          document.querySelectorAll('.amber, .hero-tag, .section-label, .stat-number, .tool-size, .project-type, .sand-score-text span, .nav-logo').forEach(el => {
+            el.style.background = 'linear-gradient(90deg, #e74c3c, #e67e22, #f1c40f, #2ecc71, #3498db, #9b59b6)';
+            el.style.webkitBackgroundClip = 'text';
+            el.style.backgroundClip = 'text';
+            el.style.webkitTextFillColor = 'transparent';
+          });
+          document.querySelectorAll('.btn-primary').forEach(el => {
+            el.style.background = 'linear-gradient(90deg, #e74c3c, #e67e22, #f1c40f, #2ecc71, #3498db, #9b59b6)';
+          });
+          document.querySelector('.straight-ticker-inner').innerHTML = document.querySelector('.straight-ticker-inner').innerHTML.replace(/TOTALLY NOT GAY/g, 'OKAY MAYBE A LITTLE GAY').replace(/DEFINITELY STRAIGHT/g, 'DEFINITELY FABULOUS').replace(/NOT GAY/g, 'PRIDE');
+          const confetti = document.createElement('div');
+          confetti.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9998;';
+          document.body.appendChild(confetti);
+          for (let i = 0; i < 100; i++) {
+            const c = document.createElement('div');
+            const colors = ['#e74c3c','#e67e22','#f1c40f','#2ecc71','#3498db','#9b59b6'];
+            c.style.cssText = `position:absolute;width:8px;height:8px;background:${colors[i%6]};left:${Math.random()*100}%;top:-10px;border-radius:${Math.random()>0.5?'50%':'0'};animation:confettiFall ${Math.random()*3+2}s ease-in ${Math.random()*2}s forwards;`;
+            confetti.appendChild(c);
+          }
+          const style = document.createElement('style');
+          style.textContent = '@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}';
+          document.head.appendChild(style);
+        }
+      } else {
+        konamiIndex = 0;
+      }
+    });
+
+    // ── Smooth scroll for nav links ──
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
